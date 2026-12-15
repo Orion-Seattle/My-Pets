@@ -24,14 +24,6 @@ public class PetDocumentConfig : IEntityTypeConfiguration<PetDocument>
             .IsRequired()
             .HasColumnType("date");
 
-        doc.Property(d => d.FilePath)
-            .IsRequired()
-            .HasMaxLength(500);
-
-        doc.Property(d => d.FileName)
-            .IsRequired()
-            .HasMaxLength(255);
-
         doc.HasOne(d => d.DocumentType)
             .WithMany()
             .HasForeignKey(d => d.DocumentTypeId)

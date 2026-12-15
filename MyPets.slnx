@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="MP.BLL/MP.BLL.csproj" Id="0a784cf4-3a51-4dd6-b283-2f83e734b68d" />
   <Project Path="MP.Common/MP.Common.csproj" Id="44e26ba6-6ff6-48a8-8475-d6e05fa45083" />
   <Project Path="MP.DAL/MP.DAL.csproj" Id="e6cbadb0-92e6-4594-b041-a68f245d2d89" />
+  <Project Path="MP.PL/MP.PL.csproj" Id="09be6a2c-c5a8-4de5-9614-30cb7f8e8d1a" />
 </Solution>

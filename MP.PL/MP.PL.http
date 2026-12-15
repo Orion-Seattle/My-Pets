@@ -1,0 +1,6 @@
+@MP.PL_HostAddress = http://localhost:5033
+
+GET {{MP.PL_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

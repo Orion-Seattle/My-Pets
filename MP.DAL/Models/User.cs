@@ -12,7 +12,7 @@ public class User : BaseAuditModel
     public Guid Id { get; set; }
     public string Lastname { get; set; } = null!;
     public string Firstname { get; set; } = null!;
-    public string Middlename { get; set; } = null!;
+    public string? Middlename { get; set; }
     public string Username { get; set; } = null!;
     public string Email { get; set; } = null!;
     public string PasswordHash { get; set; } = null!;
@@ -23,5 +23,5 @@ public class User : BaseAuditModel
     public string? RefreshToken { get; set; }
     public DateTime? RefreshTokenExpiryTime { get; set; }
 
-    public ICollection<Pet> Pets { get; set; } = [];
+    public ICollection<PetOwner> PetOwners { get; set; } = [];
 }

@@ -17,7 +17,7 @@ public class PetConfig : IEntityTypeConfiguration<Pet>
         pet.Property(p => p.Name)
             .IsRequired()
             .HasMaxLength(50);
-        
+
         pet.Property(p => p.ChipNumber)
             .HasMaxLength(50);
 
@@ -28,11 +28,6 @@ public class PetConfig : IEntityTypeConfiguration<Pet>
             .IsRequired()
             .HasColumnType("date");
 
-        pet.HasOne(p => p.User)
-            .WithMany(u => u.Pets)
-            .HasForeignKey(p => p.UserId)
-            .OnDelete(DeleteBehavior.Cascade);
-
         pet.HasOne(p => p.Breed)
             .WithMany(b => b.Pets)
             .HasForeignKey(p => p.BreedId)
@@ -42,6 +37,10 @@ public class PetConfig : IEntityTypeConfiguration<Pet>
             .WithOne(d => d.Pet)
             .HasForeignKey(d => d.PetId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        pet.HasIndex(p => p.ChipNumber)
+            .IsUnique()
+            .HasFilter("[ChipNumber] IS NOT NULL AND [IsDeleted] = 0");
 
         pet.HasQueryFilter(p => !p.IsDeleted);
     }

@@ -16,8 +16,6 @@ public class Pet : BaseAuditModel
     public int? BreedId { get; set; }
     public Breed? Breed { get; set; }
 
-    public Guid UserId { get; set; }
-    public User User { get; set; } = null!;
-
+    public ICollection<PetOwner> PetOwners { get; set; } = [];
     public ICollection<PetDocument> Documents { get; set; } = [];
 }

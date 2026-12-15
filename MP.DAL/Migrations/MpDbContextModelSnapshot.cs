@@ -151,14 +151,13 @@ namespace MP.DAL.Migrations
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("Id");
 
                     b.HasIndex("BreedId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("ChipNumber")
+                        .IsUnique()
+                        .HasFilter("[ChipNumber] IS NOT NULL AND [IsDeleted] = 0");
 
                     b.ToTable("Pets");
                 });
@@ -191,16 +190,6 @@ namespace MP.DAL.Migrations
                     b.Property<int>("DocumentTypeId")
                         .HasColumnType("int");
 
-                    b.Property<string>("FileName")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
-                    b.Property<string>("FilePath")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -225,6 +214,106 @@ namespace MP.DAL.Migrations
                     b.HasIndex("PetId");
 
                     b.ToTable("PetDocuments");
+                });
+
+            modelBuilder.Entity("MP.DAL.Models.PetDocumentFile", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("OrderNumber")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PetDocumentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PetDocumentId");
+
+                    b.ToTable("PetDocumentFiles");
+                });
+
+            modelBuilder.Entity("MP.DAL.Models.PetOwner", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsPrimaryOwner")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("PetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("PetId", "UserId")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("PetOwners");
                 });
 
             modelBuilder.Entity("MP.DAL.Models.Species", b =>
@@ -312,7 +401,6 @@ namespace MP.DAL.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Middlename")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -367,15 +455,7 @@ namespace MP.DAL.Migrations
                         .HasForeignKey("BreedId")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.HasOne("MP.DAL.Models.User", "User")
-                        .WithMany("Pets")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("Breed");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("MP.DAL.Models.PetDocument", b =>
@@ -397,6 +477,36 @@ namespace MP.DAL.Migrations
                     b.Navigation("Pet");
                 });
 
+            modelBuilder.Entity("MP.DAL.Models.PetDocumentFile", b =>
+                {
+                    b.HasOne("MP.DAL.Models.PetDocument", "PetDocument")
+                        .WithMany("Files")
+                        .HasForeignKey("PetDocumentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PetDocument");
+                });
+
+            modelBuilder.Entity("MP.DAL.Models.PetOwner", b =>
+                {
+                    b.HasOne("MP.DAL.Models.Pet", "Pet")
+                        .WithMany("PetOwners")
+                        .HasForeignKey("PetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MP.DAL.Models.User", "User")
+                        .WithMany("PetOwners")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Pet");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("MP.DAL.Models.Breed", b =>
                 {
                     b.Navigation("Pets");
@@ -405,6 +515,13 @@ namespace MP.DAL.Migrations
             modelBuilder.Entity("MP.DAL.Models.Pet", b =>
                 {
                     b.Navigation("Documents");
+
+                    b.Navigation("PetOwners");
+                });
+
+            modelBuilder.Entity("MP.DAL.Models.PetDocument", b =>
+                {
+                    b.Navigation("Files");
                 });
 
             modelBuilder.Entity("MP.DAL.Models.Species", b =>
@@ -414,7 +531,7 @@ namespace MP.DAL.Migrations
 
             modelBuilder.Entity("MP.DAL.Models.User", b =>
                 {
-                    b.Navigation("Pets");
+                    b.Navigation("PetOwners");
                 });
 #pragma warning restore 612, 618
         }

@@ -22,7 +22,6 @@ public class UserConfig : IEntityTypeConfiguration<User>
             .HasMaxLength(50);
 
         user.Property(u => u.Middlename)
-            .IsRequired()
             .HasMaxLength(50);
 
         user.Property(u => u.Username)

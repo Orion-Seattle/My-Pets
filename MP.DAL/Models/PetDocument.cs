@@ -15,9 +15,8 @@ public class PetDocument : BaseAuditModel
     public int DocumentTypeId { get; set; }
     public DocumentType DocumentType { get; set; } = null!;
 
-    public string FilePath { get; set; } = null!;
-    public string FileName { get; set; } = null!;
-
     public Guid PetId { get; set; }
     public Pet Pet { get; set; } = null!;
+
+    public ICollection<PetDocumentFile> Files { get; set; } = [];
 }
